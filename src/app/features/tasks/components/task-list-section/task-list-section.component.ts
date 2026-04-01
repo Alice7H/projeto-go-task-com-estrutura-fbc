@@ -7,11 +7,11 @@ import {
 } from '@angular/cdk/drag-drop';
 import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { TaskStatusEnum } from '../../enums/task-status.enum';
-import { ITask } from '../../interfaces/task.interface';
-import { TaskService } from '../../services/task.service';
-import { TaskStatus } from '../../types/task-status';
 import { TaskCardComponent } from '../task-card/task-card.component';
+import { TaskService } from '../../../../core/services/task.service';
+import { ITask } from '../../../../domain/tasks/interfaces/task.interface';
+import { TaskStatus } from '../../../../domain/tasks/types/task-status';
+import { TaskStatusEnum } from '../../../../domain/tasks/enums/task-status.enum';
 
 @Component({
   selector: 'app-task-list-section',

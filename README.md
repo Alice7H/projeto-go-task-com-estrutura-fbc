@@ -1,59 +1,64 @@
 # ProjetoGoTask
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.9.
+## Clonando e executando o projeto
 
-## Development server
+Vamos clonar o projeto, instalar as dependências e relembrar suas funcionalidades:
 
-To start a local development server, run:
+- Usamos o Projeto GoTask no [github](https://github.com/rocketseat-education/Projeto-GoTask) e executamos o comando `git clone https://github.com/rocketseat-education/Projeto-GoTask.git`.
 
-```bash
-ng serve
+- Adicionamos as dependências com o comando `npm install`
+
+- O sistema permite criar, editar e excluir tarefas, além de adicionar e remover comentários, com a persistência de dados no LocalStorage.
+
+
+## Definido a estrutura de pastas
+
+Usamos a IA para gerar uma estrutura utilizando o padrão organizacional Feature Based Components com os requisitos de criar, editar e excluir tarefas, além de adicionar e remover comentários, com a persistência de dados no LocalStorage, com algumas modificações de acordo com o nosso projeto:
+```
+  src/
+  ├── app/
+  │   ├── core/                # Singleton services(auth, interceptors, guards, utils globais)
+  │   │   ├── services/
+  │   │   │   |── modal-controler.service.ts
+  │   │   │   └── task.service.ts
+  │   │   |── interfaces/
+  │   │   |    ├── task-form-modal-data.interface.ts
+  │   │   |    └── task-form-controls.interface.ts
+  │   │   └── layouts/
+  |   |        ├──header
+  |   |        └──welcome-section
+  |   |
+  │   ├── shared/              # Componentes reutilizáveis (components, pipes, directives)
+  │   │   └── utils/
+  │   │        └── generate-unique-id-with-timestamps.ts
+  │   │
+  │   ├── features/            # Funcionalidades (UI + integração com domain)
+  │   │   └── tasks/
+  │   │       └── components/
+  │   │           |── main-content/
+  │   │           ├── task-card/
+  │   │           |── task-comments-modal/
+  │   │           ├── task-form-modal/
+  │   │           └── task-list-section/
+  │   │           
+  │   ├── domain/             # Regras de negócio
+  │   │   └── tasks/
+  │   │       |── enuns/
+  │   │       ├── interfaces/
+  │   │       └── types/
+  │   │      
+  │   ├── app.routes.ts
+  │   └── app.component.ts
+  │
+  └── assets/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Aplicando o Feature Based Components no projeto
 
-## Code scaffolding
+Feature Based Components é uma arquitetura que organiza o projeto por funcionalidades de negócio baseado em Domain Model Patterns (DDD).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Colocamos em prática a organização dos arquivos do projeto. 
 
-```bash
-ng generate component component-name
-```
+Criamos as pastas core, domain, shared e features, tentamos evitar dependências desnecessárias entre as camadas do projeto e agrupamos interfaces e serviços de forma lógica.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+No final, testamos a aplicação para garantir que tudo funcionasse corretamente.

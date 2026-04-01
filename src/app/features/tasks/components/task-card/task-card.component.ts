@@ -1,8 +1,8 @@
 import { SlicePipe } from '@angular/common';
 import { Component, inject, Input } from '@angular/core';
-import { ITask } from '../../interfaces/task.interface';
-import { ModalControllerService } from '../../services/modal-controller.service';
-import { TaskService } from '../../services/task.service';
+import { ITask } from '../../../../domain/tasks/interfaces/task.interface';
+import { TaskService } from '../../../../core/services/task.service';
+import { ModalControllerService } from '../../../../core/services/modal-controller.service';
 
 @Component({
   selector: 'app-task-card',
